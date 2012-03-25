@@ -10,7 +10,7 @@ USB devices can also provide custom strings of text; two of the most common are 
 
 This page lists the USB vendor and product IDs of the known TEMPer devices, with links to pages that give some information on the known device subtypes that use that ID. Note that not all known devices have known USB IDs, but all supported devices (and some unsupported ones) are included.
 
-- 0C45:7401 - HID
+- [0C45:7401](0C45:7401) - HID
 - 0C45:7402 - HID
 - 1130:660C - HID
 - 1A86:7523 - serial
