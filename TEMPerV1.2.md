@@ -1,5 +1,6 @@
 Interface type: HID  
 Common name: TEMPer  
+TEMPered status: works - missing subtype ID  
 [USB IDs](USB-IDs): [0C45:7401](./0C45:7401)  
 Usable interface number: 1  
 Manufacturer string: RDing  
@@ -13,6 +14,12 @@ Humidity sensors: 0
 This device has one internal temperature sensor, which appears to be an [FM75](FM75) or compatible sensor chip.
 
 This was the first device owned by me (EdorFaus), and hence was the first one to be supported, and sees the most testing during development.
+
+The subtype ID for this device is unknown because we don't yet know how to fetch the subtype ID from this type of device, in part because only one subtype is available for testing. See below for more details.
+
+If you have a TEMPer device that uses these USB IDs, but is not a TEMPerV1.2, please help - see [this page](TEMPer2.2) for how. (The instructions are still valid even if your device is not a TEMPer2.2.)
+
+This device fully works despite the lack of subtype ID, because the lack of a method of fetching the subtype ID from the device means the code defaults to this subtype.
 
 I bought mine on DealExtreme, [SKU 48285](http://www.dealextreme.com/p/usb-powered-c-f-thermometer-40-120-c-48285), where it was added on 2010-10-12 by OPURSTECH.
 
