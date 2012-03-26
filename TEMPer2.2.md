@@ -23,10 +23,11 @@ Support for this device has not been confirmed, but is believed to exist based o
 
 If you have one of these, and would like to help us gain full support for it, please run these commands on it:
 
+	hid-query /dev/hidraw1 1 0x80 0x33 1
 	hid-query /dev/hidraw1 1 0x82 0x77 1
 	hid-query /dev/hidraw1 1 0x86 0xff 1
 
-and send me the output of both.
+and send me the output.
 
 You may need to adjust /dev/hidraw1 to the path for your device; just use `hid-query -e` to list the connected devices and pick the one that says `0c45:7401 interface 1`.
 
