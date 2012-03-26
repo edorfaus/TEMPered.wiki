@@ -56,7 +56,7 @@ The first of these queries writes `01 82 77 01 00 00 00 00`, and gives e.g. `82 
 
 This leads me to suspect that successful queries respond with `8n xx ....` where 8n is the second byte of the query, and xx is the number of significant bytes that follow, since xx is 02 for the temperature query and 01 for this one.
 
-It also leads me to suspect that the third byte here is an identification byte, similar to that of the 1130:660C devices, except that it's 00 - so I'd have to see what the other subtypes return for this query to confirm or deny that.
+It also leads me to suspect that the third byte here is an identification byte, similar to that of the [1130:660C](./1130:660C) devices, except that it's 00 - so I'd have to see what the other subtypes return for this query to confirm or deny that.
 
 The second query, however, is quite different in what it returns. It writes `01 86 ff 01 00 00 00 00`, and gets two responses back - yes, not a double-length response, but two responses, that are read by issuing two calls to hid_read(). The same two responses are returned every time, at least for my devices:  
 `54 45 4d 50   65 72 46 31` followed by  

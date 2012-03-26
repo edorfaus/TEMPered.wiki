@@ -12,5 +12,5 @@ This page lists the USB vendor and product IDs of the known TEMPer devices, with
 
 - [0C45:7401](./0C45:7401) - HID
 - [0C45:7402](./0C45:7402) - HID
-- 1130:660C - HID
+- [1130:660C](./1130:660C) - HID
 - 1A86:7523 - serial
