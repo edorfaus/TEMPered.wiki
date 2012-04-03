@@ -1,23 +1,23 @@
 Interface type: HID  
 Common name: TEMPer  
 TEMPered status: works - missing subtype ID  
-[USB IDs](USB-IDs): [0C45:7401](./0C45:7401)  
+[[USB IDs]]: [[0C45:7401]]  
 Usable interface number: 1  
 Manufacturer string: RDing  
 Product string: TEMPerV1.2  
 Subtype ID: unknown (but see below)  
-Temperature sensors: 1 internal [FM75](FM75)  
+Temperature sensors: 1 internal [[FM75]]  
 Humidity sensors: 0
 
 ***
 
-This device has one internal temperature sensor, which appears to be an [FM75](FM75) or compatible sensor chip.
+This device has one internal temperature sensor, which appears to be an [[FM75]] or compatible sensor chip.
 
 This was the first device owned by me (EdorFaus), and hence was the first one to be supported, and sees the most testing during development.
 
 The subtype ID for this device is unknown because we don't yet know how to fetch the subtype ID from this type of device, in part because only one subtype is available for testing. See below for more details.
 
-If you have a TEMPer device that uses these USB IDs, but is not a TEMPerV1.2, please help - see [this page](TEMPer2.2) for how. (The instructions are still valid even if your device is not a TEMPer2.2.)
+If you have a TEMPer device that uses these USB IDs, but is not a TEMPerV1.2, please help - see [[this page|TEMPer2.2]] for how. (The instructions are still valid even if your device is not a TEMPer2.2.)
 
 This device fully works despite the lack of subtype ID, because the lack of a method of fetching the subtype ID from the device means the code defaults to this subtype.
 
@@ -56,7 +56,7 @@ The first of these queries writes `01 82 77 01 00 00 00 00`, and gives e.g. `82 
 
 This leads me to suspect that successful queries respond with `8n xx ....` where 8n is the second byte of the query, and xx is the number of significant bytes that follow, since xx is 02 for the temperature query and 01 for this one.
 
-It also leads me to suspect that the third byte here is an identification byte, similar to that of the [1130:660C](./1130:660C) devices, except that it's 00 - so I'd have to see what the other subtypes return for this query to confirm or deny that.
+It also leads me to suspect that the third byte here is an identification byte, similar to that of the [[1130:660C]] devices, except that it's 00 - so I'd have to see what the other subtypes return for this query to confirm or deny that.
 
 The second query, however, is quite different in what it returns. It writes `01 86 ff 01 00 00 00 00`, and gets two responses back - yes, not a double-length response, but two responses, that are read by issuing two calls to hid_read(). The same two responses are returned every time, at least for my devices:  
 `54 45 4d 50   65 72 46 31` followed by  
