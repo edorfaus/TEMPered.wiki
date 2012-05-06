@@ -1,17 +1,19 @@
 Interface type: HID  
-Common name: TEMPer1  
+Common name: TEMPer or TEMPer1  
 TEMPered status: untested, might work  
 [[USB IDs]]: [[1130:660C]]  
 Usable interface number: 1  
 Manufacturer string: unknown  
 Product string: unknown  
 Subtype ID: 0x58  
-Temperature sensors: 1 internal [[FM75]]  
+Temperature sensors: 1 [[FM75]] (internal or external, see below)  
 Humidity sensors: 0
 
 ***
 
-I believe this device has one internal temperature sensor, which appears to be an [[FM75]] or compatible sensor chip.
+I believe this device has one temperature sensor, which appears to be an [[FM75]] or compatible sensor chip.
+
+I think there are two variants of this hardware - one with an internal sensor, and one with an external sensor - that function identically otherwise, and were sold under the names TEMPer and TEMPer1 respectively.
 
 This is the type relavak's temper-1.0 program was written for, and there is also code for it in Magnus Sulland's Perl module.
 
