@@ -1,11 +1,11 @@
 Interface type: HID  
 Common name: TEMPer  
-TEMPered status: works - missing subtype ID  
+TEMPered status: works  
 [[USB IDs]]: [[0C45:7401]]  
 Usable interface number: 1  
 Manufacturer string: RDing  
 Product string: TEMPerV1.2  
-Subtype ID: unknown (but see below)  
+Subtype ID: 1  
 Temperature sensors: 1 internal [[FM75]]  
 Humidity sensors: 0
 
@@ -14,12 +14,6 @@ Humidity sensors: 0
 This device has one internal temperature sensor, which appears to be an [[FM75]] or compatible sensor chip.
 
 This was the first device owned by me (EdorFaus), and hence was the first one to be supported, and sees the most testing during development.
-
-The subtype ID for this device is unknown because we don't yet know how to fetch the subtype ID from this type of device, in part because only one subtype is available for testing. See below for more details.
-
-If you have a TEMPer device that uses these USB IDs, but is not a TEMPerV1.2, please help - see [[this page|TEMPer2.2]] for how. (The instructions are still valid even if your device is not a TEMPer2.2.)
-
-This device fully works despite the lack of subtype ID, because the lack of a method of fetching the subtype ID from the device means the code defaults to this subtype.
 
 I bought mine on DealExtreme, [SKU 48285](http://www.dealextreme.com/p/usb-powered-c-f-thermometer-40-120-c-48285), where it was added on 2010-10-12 by OPURSTECH.
 
@@ -56,7 +50,9 @@ The first of these queries writes `01 82 77 01 00 00 00 00`, and gives e.g. `82 
 
 This leads me to suspect that successful queries respond with `8n xx ....` where 8n is the second byte of the query, and xx is the number of significant bytes that follow, since xx is 02 for the temperature query and 01 for this one.
 
-It also leads me to suspect that the third byte here is an identification byte, similar to that of the [[1130:660C]] devices, except that it's 00 - so I'd have to see what the other subtypes return for this query to confirm or deny that.
+It also led me to suspect that the third byte here was an identification byte, similar to that of the [[1130:660C]] devices, except that it's 00 - so I'd have to see what the other subtypes return for this query to confirm or deny that.
+
+I've since been given the response to this query for a [[TEMPer2V1.3]], which had the same 00 in the third byte, but another 00 in the fourth, and an 02 in the second. So, while it's apparently not the subtype ID, it's not clear what these bytes are actually for - possibly some kind of sensor type ID?
 
 The second query, however, is quite different in what it returns. It writes `01 86 ff 01 00 00 00 00`, and gets two responses back - yes, not a double-length response, but two responses, that are read by issuing two calls to hid_read(). The same two responses are returned every time, at least for my devices:  
 `54 45 4d 50   65 72 46 31` followed by  
@@ -66,4 +62,4 @@ Not only that, but after this is called, the temperature query (and all the othe
 
 In other words, it seems that the device always responds with 8-byte blocks, but only sets those bytes that are actually used. If that holds true, this second query probably has a response that is 10 bytes long, since the last 6 bytes of the second response equal those in the first.
 
-Now, earlier I said I suspected the first query to hold the subtype identification. It is also plausible that this query does that instead of the first one. Unfortunately, I have no way to tell, and wouldn't know which byte from this query to use as an ID, so I rather hope that my earlier suspicion is correct. But then, my hopes have been dashed before in this project...
+Now, earlier I said I suspected the first query to hold the subtype identification. It is also plausible that this query does that instead of the first one. Unfortunately, I have no way to tell, and wouldn't know which byte from this query to use as an ID, as it's not immediately obvious from the data for the types I have it for.
