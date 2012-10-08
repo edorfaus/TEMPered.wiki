@@ -14,7 +14,7 @@ Now, I believe that most of these cases can be represented by a fairly simple po
 
 So, this is the type of calibration that is implemented in tempered (well, technically mostly in libtempered-util), with some shortcuts that should make it fairly easy to use in the simpler cases, and hopefully not much harder in the more complex ones.
 
-The only thing you need to provide is the values of the factors (a, b, c etc.), and the rest will be taken care of.
+The only thing you need to provide is the values of the factors (a, b, c etc.), and the rest will be taken care of. To help you find these factors, there's a tool available [here](http://edorfaus.github.com/TEMPered/calibration-tool.html).
 
 The way this is done with tempered is the ```--calibrate-temp``` option (short option ```-c```), which takes one parameter, which is a colon-separated list of these factors (```a:b:c:...```).
 
