@@ -58,6 +58,8 @@ The second query, however, is quite different in what it returns. It writes `01 
 `54 45 4d 50   65 72 46 31` followed by  
 `2e 32 4d 50   65 72 46 31`.
 
+[ Note: In ASCII, the first 10 bytes of this read "TEMPerF1.2" ]
+
 Not only that, but after this is called, the temperature query (and all the others) always return `65 72 46 31` in the last four bytes. This, combined with the randomness of those bytes before this is called, leads me to suspect that they are simply not initialized before this is called.
 
 In other words, it seems that the device always responds with 8-byte blocks, but only sets those bytes that are actually used. If that holds true, this second query probably has a response that is 10 bytes long, since the last 6 bytes of the second response equal those in the first.
