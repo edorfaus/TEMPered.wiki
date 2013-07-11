@@ -1,6 +1,6 @@
 At first thought, calibration might seem like a simple thing; just measure how much off the sensor is, using a trusted reference - e.g. the sensor might show 20 degrees while the real temperature is 25 - and then always add the difference to the measured temperature.
 
-However, this is not always good enough, as the sensor might be off by different amunts depending on the actual temperature, e.g. it might show 0 degrees when the real temperature is 5, yet show 100 degrees when it is really 95, with a straight line between those points.
+However, this is not always good enough, as the sensor might be off by different amounts depending on the actual temperature, e.g. it might show 0 degrees when the real temperature is 5, yet show 100 degrees when it is really 95, with a straight line between those points.
 
 And sometimes it's not even linear, but a curve - e.g. showing correct temperatures at 0 and 100, but showing 50 degrees when it's really 60, with a smooth curve between those points.
 
