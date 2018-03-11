@@ -1,7 +1,7 @@
 Interface type: HID  
 Common name: TEMPerHUM  
 TEMPered status: does not work  
-USB IDs: [0C45:7402](https://github.com/edorfaus/TEMPered/wiki/0C45%3A7402)  
+USB IDs: [[0C45:7402]]  
 Usable interface number:   
 Manufacturer string: RDing  
 Product string: One known so far, "TEMPer1F_H1_V1.4"  
